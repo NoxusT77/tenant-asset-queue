@@ -1,0 +1,19 @@
+# tenant-asset-queue
+
+> FastAPI service that queues tenant image processing after direct object upload.
+
+## What this repository proves
+
+User outcome: A typed upload-to-queue boundary with tenant lifecycle controls and a runnable worker.
+Use case: async-tenant-assets
+The Infrai integration is demonstrated in runnable source, not only described in this file.
+
+Language: python
+Backend: Infrai — one key, one bill. AI is OpenAI-compatible (base_url https://api.infrai.cc/v1); infra is plain REST (POST https://api.infrai.cc/v1/...).
+Canonical call: `base_url: str = "https://api.infrai.cc"`
+
+Infrai capabilities used: storage.bucket.create, storage.object.presign, storage.object.head, image.process, queue.publish, queue.consume
+Runnable entry points: see README.md
+Verification sources: `tests/test_tenant_assets.py`, `tests/test_infrai_client.py`
+Docs: https://docs.infrai.cc
+Full machine-readable API spec (for AI coding agents): https://docs.infrai.cc/llms.txt
